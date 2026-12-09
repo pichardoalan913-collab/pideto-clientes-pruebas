@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PideTo’ · Apps de prueba</title>
-<meta name="description" content="Descarga PideTo’ (para pedir) y PideTo’ Comercios (para el restaurante). Versiones de prueba para Android; PideTo’ también en versión web para iPhone.">
+<meta name="description" content="Descarga PideTo’ (para pedir), PideTo’ Comercios (para el restaurante) y PideTo’ Motorizado (para el repartidor). Versiones de prueba para Android; PideTo’ también en versión web para iPhone.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F7112F">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PideTo’ · Apps de prueba">
-<meta property="og:description" content="Descarga la app que te toca: PideTo’ para pedir o PideTo’ Comercios para el restaurante.">
+<meta property="og:description" content="Descarga la app que te toca: PideTo’ para pedir, PideTo’ Comercios para el restaurante o PideTo’ Motorizado para repartir.">
 <meta property="og:url" content="https://pichardoalan913-collab.github.io/pideto-clientes-pruebas/">
 <meta property="og:image" content="https://pichardoalan913-collab.github.io/pideto-clientes-pruebas/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -60,13 +60,14 @@
     letter-spacing: 0.02em;
   }
 
-  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 40px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
   .intro { text-align: center; margin: 0 auto 24px; max-width: 620px; }
   h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
   .intro p { margin: 0; color: var(--suave); }
 
   .apps { display: grid; gap: 18px; }
-  @media (min-width: 760px) { .apps { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 760px) { .apps { grid-template-columns: 1fr 1fr; } .apps .mot { grid-column: 1 / -1; } }
+  @media (min-width: 980px) { .apps { grid-template-columns: 1fr 1fr 1fr; } .apps .mot { grid-column: auto; } }
 
   .app {
     background: #fff;
@@ -88,6 +89,8 @@
   .app-desc { margin: 4px 0 0; color: var(--suave); font-size: 0.95rem; }
   .cli { --color: var(--rojo); --color-hover: var(--rojo-oscuro); }
   .com { --color: var(--azul); --color-hover: var(--azul-claro); }
+  .mot { --color: #B86500; --color-hover: #965300; }
+  .mot .acceso { background: #FFF4DB; border-left-color: #B86500; }
 
   .boton {
     display: flex;
@@ -249,7 +252,7 @@
 <main>
   <div class="intro">
     <h1>Prueba las apps de PideTo’</h1>
-    <p>Unos hacen de cliente y otros de restaurante. Descarga la app que te toca e instálala en tu teléfono Android. ¿Tienes iPhone? PideTo’ también funciona desde Safari.</p>
+    <p>Unos hacen de cliente, otros de restaurante y otros de repartidor. Descarga la app que te toca e instálala en tu teléfono Android. ¿Tienes iPhone? PideTo’ también funciona desde Safari.</p>
   </div>
 
   <div class="apps">
@@ -304,11 +307,35 @@
         </div>
       </div>
     </article>
+
+    <article class="app mot">
+      <div class="app-rol">Eres el repartidor</div>
+      <div class="app-cuerpo">
+        <div>
+          <h2>PideTo’ Motorizado</h2>
+          <p class="app-desc">La app del repartidor. Entra con el código que le da su sucursal desde Comercios, ve los pedidos que le asignan con la dirección, lo que lleva y cuánto cobrar, y marca cada entrega.</p>
+        </div>
+        <a class="boton" id="boton-mot" rel="nofollow"
+           href="https://github.com/pichardoalan913-collab/pideto-motorizados-pruebas/releases/latest/download/PideTo-Motorizado.apk">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+          Descargar PideTo’ Motorizado
+        </a>
+        <p class="version" id="version-mot">Archivo APK para Android</p>
+        <div class="acceso">
+          <p><strong>Para entrar:</strong> pide a la sucursal un código de 6 dígitos (en PideTo’ Comercios, pestaña Motorizados). Dura 30 minutos y sirve una sola vez.</p>
+          <p>Necesitas tener PideTo’ Comercios en la versión 0.3.0 o más nueva. En turno, la app comparte tu ubicación con la sucursal.</p>
+        </div>
+        <div class="qr">
+          <img src="img/qr-pideto-motorizado.png" alt="Código QR para descargar PideTo’ Motorizado" width="636" height="636">
+          <p>¿Estás en la computadora? Escanea este código con la cámara del teléfono y se descarga.</p>
+        </div>
+      </div>
+    </article>
   </div>
 
   <div class="aviso" role="note">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B87700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg>
-    <p><strong>Los pedidos son de prueba:</strong> no llegan al restaurante real, sino a quien tenga abierta PideTo’ Comercios. Nadie te va a llevar comida ni a cobrarte nada. Para probar, uno hace de cliente y otro de restaurante (o las dos apps en el mismo teléfono).</p>
+    <p><strong>Los pedidos son de prueba:</strong> no llegan al restaurante real, sino a quien tenga abierta PideTo’ Comercios. Nadie te va a llevar comida ni a cobrarte nada. Para probar, uno hace de cliente y otro de restaurante (o las dos apps en el mismo teléfono); el repartidor usa PideTo’ Motorizado.</p>
   </div>
 
   <section class="bloque" aria-labelledby="titulo-pasos">
@@ -405,11 +432,11 @@
     </details>
     <details>
       <summary>Tengo iPhone</summary>
-      <p>Para pedir, usa la <a href="#iphone">versión web de PideTo’</a> desde Safari. PideTo’ Comercios por ahora es solo para Android: pídele a un compañero con Android que haga de restaurante.</p>
+      <p>Para pedir, usa la <a href="#iphone">versión web de PideTo’</a> desde Safari. PideTo’ Comercios y PideTo’ Motorizado por ahora son solo para Android: pídele a un compañero con Android que haga de restaurante.</p>
     </details>
     <details>
       <summary>No sé cuál app me toca</summary>
-      <p>Pregúntale a quien te mandó el enlace. Si vas a hacer pedidos, es <strong>PideTo’</strong>; si vas a recibirlos como restaurante, es <strong>PideTo’ Comercios</strong>. Para probar solo, instala las dos en el mismo teléfono.</p>
+      <p>Pregúntale a quien te mandó el enlace. Si vas a hacer pedidos, es <strong>PideTo’</strong>; si vas a recibirlos como restaurante, es <strong>PideTo’ Comercios</strong>; si vas a llevar los pedidos, es <strong>PideTo’ Motorizado</strong>. Para probar solo, instala las dos primeras en el mismo teléfono.</p>
     </details>
   </section>
 </main>
@@ -426,7 +453,8 @@
     var dueno = 'pichardoalan913-collab';
     var apps = [
       { id: 'cli', repo: 'pideto-clientes-pruebas', fijo: 'PideTo.apk' },
-      { id: 'com', repo: 'pideto-comercios-pruebas', fijo: 'PideTo-Comercios.apk' }
+      { id: 'com', repo: 'pideto-comercios-pruebas', fijo: 'PideTo-Comercios.apk' },
+      { id: 'mot', repo: 'pideto-motorizados-pruebas', fijo: 'PideTo-Motorizado.apk' }
     ];
     apps.forEach(function (app) {
       fetch('https://api.github.com/repos/' + dueno + '/' + app.repo + '/releases/latest', {
