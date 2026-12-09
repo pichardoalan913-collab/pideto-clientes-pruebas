@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PideTo’ · Apps de prueba para Android</title>
+<meta name="description" content="Descarga PideTo’ (para pedir) y PideTo’ Comercios (para el restaurante). Versiones de prueba, solo Android.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7112F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PideTo’ · Apps de prueba para Android">
+<meta property="og:description" content="Descarga la app que te toca: PideTo’ para pedir o PideTo’ Comercios para el restaurante.">
+<meta property="og:url" content="https://pichardoalan913-collab.github.io/pideto-clientes-pruebas/">
+<meta property="og:image" content="https://pichardoalan913-collab.github.io/pideto-clientes-pruebas/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<style>
+  :root {
+    --rojo: #F7112F;
+    --rojo-oscuro: #C90D25;
+    --azul: #021A40;
+    --azul-claro: #0B2C63;
+    --naranja: #F9A100;
+    --fondo: #F5F6F8;
+    --borde: #E3E6EB;
+    --suave: #5E6675;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--azul);
+    background: var(--fondo);
+  }
+  a { color: var(--rojo-oscuro); }
+  strong { font-weight: 700; }
+
+  .cabecera {
+    background: #fff;
+    border-bottom: 4px solid var(--rojo);
+    padding: 22px 20px 18px;
+    text-align: center;
+  }
+  .cabecera img { width: 190px; height: auto; display: block; margin: 0 auto; }
+  .chip {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #FFF4DB;
+    color: #7A4F00;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 40px; }
+  .intro { text-align: center; margin: 0 auto 24px; max-width: 620px; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .intro p { margin: 0; color: var(--suave); }
+
+  .apps { display: grid; gap: 18px; }
+  @media (min-width: 760px) { .apps { grid-template-columns: 1fr 1fr; } }
+
+  .app {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-rol {
+    background: var(--color);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.05rem;
+    padding: 12px 20px;
+  }
+  .app-cuerpo { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .app h2 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+  .app-desc { margin: 4px 0 0; color: var(--suave); font-size: 0.95rem; }
+  .cli { --color: var(--rojo); --color-hover: var(--rojo-oscuro); }
+  .com { --color: var(--azul); --color-hover: var(--azul-claro); }
+
+  .boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 62px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: var(--color);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 4px 0 rgba(2, 26, 64, 0.18);
+    transition: background 0.15s, transform 0.05s;
+  }
+  .boton:hover { background: var(--color-hover); }
+  .boton:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(2, 26, 64, 0.18); }
+  .boton:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+  .boton svg { flex: none; }
+  .version { margin: -6px 0 0; text-align: center; font-size: 0.85rem; color: var(--suave); min-height: 1.3em; }
+
+  .acceso {
+    background: #EEF2F9;
+    border-left: 4px solid var(--azul);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+  }
+  .cli .acceso { background: #FEF0F2; border-left-color: var(--rojo); }
+  .acceso p { margin: 0; }
+  .acceso p + p { margin-top: 4px; color: var(--suave); font-size: 0.88rem; }
+
+  .qr {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--borde);
+  }
+  .qr img { width: 116px; height: 116px; flex: none; image-rendering: pixelated; }
+  .qr p { margin: 0; font-size: 0.88rem; color: var(--suave); }
+  @media (min-width: 760px) {
+    .qr { flex-direction: column; text-align: center; }
+    .qr img { width: 180px; height: 180px; }
+  }
+
+  .aviso {
+    margin: 22px 0 0;
+    background: #FFF8E6;
+    border: 1px solid #F6D58A;
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .aviso svg { flex: none; margin-top: 2px; }
+  .aviso p { margin: 0; }
+
+  section.bloque {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    padding: 22px 20px;
+    margin-top: 22px;
+  }
+  section.bloque h2 { margin: 0 0 4px; font-size: 1.35rem; }
+  .sub { margin: 0 0 16px; color: var(--suave); font-size: 0.95rem; }
+
+  ol.pasos { list-style: none; margin: 0; padding: 0; counter-reset: paso; }
+  ol.pasos li {
+    counter-increment: paso;
+    position: relative;
+    padding: 0 0 18px 50px;
+  }
+  ol.pasos li:last-child { padding-bottom: 0; }
+  ol.pasos li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 0;
+    top: -2px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--azul);
+    color: #fff;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+  ol.pasos li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 36px;
+    bottom: 4px;
+    width: 2px;
+    background: var(--borde);
+  }
+  .paso-titulo { display: block; font-weight: 800; }
+  .paso-texto { display: block; color: #2B3445; font-size: 0.97rem; }
+  .boton-texto {
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: #EEF2F9;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  details {
+    border-top: 1px solid var(--borde);
+    padding: 12px 0;
+  }
+  details:last-of-type { padding-bottom: 0; }
+  summary { cursor: pointer; font-weight: 700; }
+  summary::marker { color: var(--rojo); }
+  details p { margin: 8px 0 0; color: #2B3445; font-size: 0.97rem; }
+
+  footer {
+    text-align: center;
+    color: var(--suave);
+    font-size: 0.85rem;
+    padding: 0 16px 32px;
+  }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <img src="img/logo.png" alt="PideTo’" width="480" height="137">
+  <span class="chip">VERSIONES DE PRUEBA · SOLO ANDROID</span>
+</header>
+
+<main>
+  <div class="intro">
+    <h1>Prueba las apps de PideTo’</h1>
+    <p>Unos hacen de cliente y otros de restaurante. Descarga la app que te toca e instálala en tu teléfono Android.</p>
+  </div>
+
+  <div class="apps">
+    <article class="app cli">
+      <div class="app-rol">Vas a pedir comida</div>
+      <div class="app-cuerpo">
+        <div>
+          <h2>PideTo’</h2>
+          <p class="app-desc">La app de los clientes: buscas un comercio, armas tu pedido y ves cómo avanza.</p>
+        </div>
+        <a class="boton" id="boton-cli" rel="nofollow"
+           href="https://github.com/pichardoalan913-collab/pideto-clientes-pruebas/releases/latest/download/PideTo.apk">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+          Descargar PideTo’
+        </a>
+        <p class="version" id="version-cli">Archivo APK para Android</p>
+        <div class="acceso">
+          <p><strong>Al abrirla:</strong> elige tu zona y sector, o usa el GPS.</p>
+          <p>Al pedir te pide nombre y teléfono. Puedes inventarlos: el teléfono solo tiene que tener 10 dígitos y empezar por 809, 829 u 849.</p>
+        </div>
+        <div class="qr">
+          <img src="img/qr-pideto.png" alt="Código QR para descargar PideTo’" width="588" height="588">
+          <p>¿Estás en la computadora? Escanea este código con la cámara del teléfono y se descarga.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="app com">
+      <div class="app-rol">Eres el restaurante</div>
+      <div class="app-cuerpo">
+        <div>
+          <h2>PideTo’ Comercios</h2>
+          <p class="app-desc">La app del restaurante: recibe los pedidos, los acepta y los marca listos.</p>
+        </div>
+        <a class="boton" id="boton-com" rel="nofollow"
+           href="https://github.com/pichardoalan913-collab/pideto-comercios-pruebas/releases/latest/download/PideTo-Comercios.apk">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+          Descargar PideTo’ Comercios
+        </a>
+        <p class="version" id="version-com">Archivo APK para Android</p>
+        <div class="acceso">
+          <p><strong>Para entrar:</strong> escribe cualquier correo y una contraseña de 4 caracteres o más.</p>
+          <p>Es el modo demostración. Puedes inventarlos, por ejemplo <em>prueba@prueba.com</em> y <em>1234</em>.</p>
+        </div>
+        <div class="qr">
+          <img src="img/qr-pideto-comercios.png" alt="Código QR para descargar PideTo’ Comercios" width="636" height="636">
+          <p>¿Estás en la computadora? Escanea este código con la cámara del teléfono y se descarga.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="aviso" role="note">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B87700" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg>
+    <p><strong>Todo es de prueba.</strong> Los comercios y los menús son los de PideTo’, pero los pedidos no llegan a ningún restaurante real: nadie te va a llevar comida ni a cobrarte nada.</p>
+  </div>
+
+  <section class="bloque" aria-labelledby="titulo-pasos">
+    <h2 id="titulo-pasos">Cómo instalarla</h2>
+    <p class="sub">Como todavía no está en Play Store, Android te va a pedir permiso un par de veces. Es normal.</p>
+    <ol class="pasos">
+      <li>
+        <span class="paso-titulo">Toca el botón de la app que te toca</span>
+        <span class="paso-texto">Se descarga un archivo de unos 55 MB. Mejor con Wi-Fi.</span>
+      </li>
+      <li>
+        <span class="paso-titulo">Si el navegador avisa que el archivo puede ser dañino</span>
+        <span class="paso-texto">Toca <span class="boton-texto">Descargar de todos modos</span>. Sale con cualquier app que no venga de Play Store.</span>
+      </li>
+      <li>
+        <span class="paso-titulo">Abre lo que bajaste</span>
+        <span class="paso-texto">Toca <span class="boton-texto">Abrir</span> en el aviso de la descarga, o búscalo en <strong>Archivos › Descargas</strong>.</span>
+      </li>
+      <li>
+        <span class="paso-titulo">Permite “Instalar apps desconocidas”</span>
+        <span class="paso-texto">Si el teléfono dice que no puede instalar apps de esta fuente, toca <span class="boton-texto">Configuración</span> y activa <strong>Permitir de esta fuente</strong> para el navegador con que descargaste (Chrome, Samsung Internet…). Luego vuelve atrás.</span>
+      </li>
+      <li>
+        <span class="paso-titulo">Toca Instalar</span>
+        <span class="paso-texto">Si <strong>Play Protect</strong> avisa que no reconoce la app, toca <span class="boton-texto">Más detalles</span> y después <span class="boton-texto">Instalar de todas formas</span>.</span>
+      </li>
+      <li>
+        <span class="paso-titulo">Abre la app y listo</span>
+        <span class="paso-texto">Cuando salga una versión nueva, la misma app te avisa al abrirla. No tienes que volver a esta página.</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="bloque" aria-labelledby="titulo-ayuda">
+    <h2 id="titulo-ayuda">Si algo no sale</h2>
+    <details>
+      <summary>No me salió el permiso, o le di a “No permitir”</summary>
+      <p>Ve a <strong>Ajustes › Aplicaciones</strong>, entra en tu navegador (por ejemplo Chrome), busca <strong>Instalar apps desconocidas</strong> y actívalo. Después abre de nuevo el archivo desde Descargas.</p>
+    </details>
+    <details>
+      <summary>Dice “App no instalada”</summary>
+      <p>Revisa que tengas espacio libre en el teléfono. Si ya tenías otra versión de la app que no vino de esta página, desinstálala primero y vuelve a instalar.</p>
+    </details>
+    <details>
+      <summary>La descarga no empieza</summary>
+      <p>Abre esta página en Chrome (no dentro de WhatsApp) y toca el botón otra vez. También puedes copiar el enlace y pegarlo en el navegador.</p>
+    </details>
+    <details>
+      <summary>Tengo iPhone</summary>
+      <p>Por ahora solo hay versión para Android. Pídele a un compañero con Android que haga la prueba contigo.</p>
+    </details>
+    <details>
+      <summary>No sé cuál app me toca</summary>
+      <p>Pregúntale a quien te mandó el enlace. Si vas a hacer pedidos, es <strong>PideTo’</strong>; si vas a recibirlos como restaurante, es <strong>PideTo’ Comercios</strong>. Puedes tener las dos.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  PideTo’ · versiones de prueba para el equipo ·
+  <a href="https://github.com/pichardoalan913-collab/pideto-clientes-pruebas/releases" rel="nofollow">todas las versiones</a>
+</footer>
+
+<script>
+  // Muestra la versión y el tamaño de la última release. Si GitHub no responde, la página
+  // sigue funcionando con los enlaces fijos.
+  (function () {
+    var dueno = 'pichardoalan913-collab';
+    var apps = [
+      { id: 'cli', repo: 'pideto-clientes-pruebas', fijo: 'PideTo.apk' },
+      { id: 'com', repo: 'pideto-comercios-pruebas', fijo: 'PideTo-Comercios.apk' }
+    ];
+    apps.forEach(function (app) {
+      fetch('https://api.github.com/repos/' + dueno + '/' + app.repo + '/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' }
+      })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (rel) {
+          var apks = (rel.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); });
+          var fija = apks.filter(function (a) { return a.name === app.fijo; })[0];
+          var apk = fija || apks[0];
+          if (!apk) return;
+          // Si la última release no trae la copia con nombre fijo, se usa la APK que sí trae.
+          if (!fija) document.getElementById('boton-' + app.id).href = apk.browser_download_url;
+          var m = /^v(\d+\.\d+\.\d+)-(\d+)$/.exec(rel.tag_name || '');
+          var version = m ? m[1] + ' (build ' + m[2] + ')' : rel.tag_name;
+          var mb = Math.round(apk.size / 1048576);
+          var fecha = new Date(rel.published_at).toLocaleDateString('es-DO', { day: 'numeric', month: 'short' });
+          document.getElementById('version-' + app.id).textContent =
+            'Versión ' + version + ' · ' + mb + ' MB · ' + fecha;
+        })
+        .catch(function () {});
+    });
+  })();
+</script>
+</body>
+</html>
