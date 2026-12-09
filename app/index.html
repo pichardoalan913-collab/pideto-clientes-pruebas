@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Lo reemplaza el valor de `flutter build web --base-href ...`. -->
+  <base href="/pideto-clientes-pruebas/app/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Pide a los comercios de PideTo' (versión de prueba).">
+  <meta name="theme-color" content="#FFFFFF">
+  <!-- Versión de prueba: que no salga en buscadores (como la página de descargas). -->
+  <meta name="robots" content="noindex">
+
+  <!-- iPhone: al agregarla a la pantalla de inicio se abre como una app, con este nombre e ícono. -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="PideTo'">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>PideTo'</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { margin: 0; background: #F5F6F8; }
+    #cargando {
+      position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 14px; font: 600 16px -apple-system, system-ui, sans-serif;
+      color: #5E6675;
+    }
+    #cargando img { width: 96px; height: 96px; border-radius: 22px; }
+  </style>
+</head>
+<body>
+  <!-- Se ve mientras arranca la app; la app se dibuja encima. -->
+  <div id="cargando"><img src="icons/Icon-192.png" alt=""><span>Cargando PideTo'…</span></div>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

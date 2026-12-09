@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PideTo’ · Apps de prueba para Android</title>
-<meta name="description" content="Descarga PideTo’ (para pedir) y PideTo’ Comercios (para el restaurante). Versiones de prueba, solo Android.">
+<title>PideTo’ · Apps de prueba</title>
+<meta name="description" content="Descarga PideTo’ (para pedir) y PideTo’ Comercios (para el restaurante). Versiones de prueba para Android; PideTo’ también en versión web para iPhone.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F7112F">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PideTo’ · Apps de prueba para Android">
+<meta property="og:title" content="PideTo’ · Apps de prueba">
 <meta property="og:description" content="Descarga la app que te toca: PideTo’ para pedir o PideTo’ Comercios para el restaurante.">
 <meta property="og:url" content="https://pichardoalan913-collab.github.io/pideto-clientes-pruebas/">
 <meta property="og:image" content="https://pichardoalan913-collab.github.io/pideto-clientes-pruebas/img/og.png">
@@ -111,6 +111,26 @@
   .boton:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
   .boton svg { flex: none; }
   .version { margin: -6px 0 0; text-align: center; font-size: 0.85rem; color: var(--suave); min-height: 1.3em; }
+
+  .boton-web {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--color);
+    color: var(--color);
+    background: #fff;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+  }
+  .boton-web:hover { background: #FEF0F2; }
+  .boton-web:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+  .boton-web svg { flex: none; }
+  .falta { margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--fondo); font-size: 0.93rem; color: #2B3445; }
 
   .acceso {
     background: #EEF2F9;
@@ -223,13 +243,13 @@
 
 <header class="cabecera">
   <img src="img/logo.png" alt="PideTo’" width="480" height="137">
-  <span class="chip">VERSIONES DE PRUEBA · SOLO ANDROID</span>
+  <span class="chip">VERSIONES DE PRUEBA · ANDROID Y WEB</span>
 </header>
 
 <main>
   <div class="intro">
     <h1>Prueba las apps de PideTo’</h1>
-    <p>Unos hacen de cliente y otros de restaurante. Descarga la app que te toca e instálala en tu teléfono Android.</p>
+    <p>Unos hacen de cliente y otros de restaurante. Descarga la app que te toca e instálala en tu teléfono Android. ¿Tienes iPhone? PideTo’ también funciona desde Safari.</p>
   </div>
 
   <div class="apps">
@@ -246,6 +266,10 @@
           Descargar PideTo’
         </a>
         <p class="version" id="version-cli">Archivo APK para Android</p>
+        <a class="boton-web" href="app/">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+          ¿Tienes iPhone? Usa la versión web
+        </a>
         <div class="acceso">
           <p><strong>Al abrirla:</strong> elige tu zona y sector, o usa el GPS.</p>
           <p>Al pedir te pide nombre y teléfono. Puedes inventarlos: el teléfono solo tiene que tener 10 dígitos y empezar por 809, 829 u 849.</p>
@@ -288,7 +312,7 @@
   </div>
 
   <section class="bloque" aria-labelledby="titulo-pasos">
-    <h2 id="titulo-pasos">Cómo instalarla</h2>
+    <h2 id="titulo-pasos">Cómo instalarla en Android</h2>
     <p class="sub">Como todavía no está en Play Store, Android te va a pedir permiso un par de veces. Es normal.</p>
     <ol class="pasos">
       <li>
@@ -318,6 +342,30 @@
     </ol>
   </section>
 
+  <section class="bloque" id="iphone" aria-labelledby="titulo-iphone">
+    <h2 id="titulo-iphone">PideTo’ en iPhone (versión web)</h2>
+    <p class="sub">No se instala nada: es la misma app de clientes, abierta en Safari. Si la agregas a la pantalla de inicio, se abre como una app más.</p>
+    <ol class="pasos">
+      <li>
+        <span class="paso-titulo">Abre la versión web en Safari</span>
+        <span class="paso-texto">Toca <a href="app/">¿Tienes iPhone? Usa la versión web</a>. Si estás dentro de WhatsApp, ábrela antes en Safari.</span>
+      </li>
+      <li>
+        <span class="paso-titulo">Toca Compartir</span>
+        <span class="paso-texto">Es el cuadro con una flecha hacia arriba, abajo en la pantalla (en iPad, arriba).</span>
+      </li>
+      <li>
+        <span class="paso-titulo">Elige “Agregar a pantalla de inicio”</span>
+        <span class="paso-texto">Si no lo ves, baja en la lista. Después toca <span class="boton-texto">Agregar</span>.</span>
+      </li>
+      <li>
+        <span class="paso-titulo">Ábrela desde el ícono de PideTo’</span>
+        <span class="paso-texto">Al abrirla, elige tu zona y sector, o toca <strong>Usar mi ubicación actual</strong> y permite la ubicación.</span>
+      </li>
+    </ol>
+    <p class="falta"><strong>Lo que no tiene la versión web:</strong> no manda avisos (para ver cómo va tu pedido, ábrela y mira <strong>Pedidos</strong>) y no trae el actualizador de Android: cada vez que la abres ya es la última versión. PideTo’ Comercios por ahora es solo para Android.</p>
+  </section>
+
   <section class="bloque" aria-labelledby="titulo-probar">
     <h2 id="titulo-probar">Cómo probar juntos</h2>
     <p class="sub">Uno hace de cliente y otro de restaurante. Si estás solo, instala las dos apps en el mismo teléfono.</p>
@@ -336,7 +384,7 @@
       </li>
       <li>
         <span class="paso-titulo">El restaurante lo va moviendo</span>
-        <span class="paso-texto">Toca <span class="boton-texto">Aceptar</span>, <span class="boton-texto">Listo</span> y <span class="boton-texto">Entregado</span>. El cliente ve cada paso en su seguimiento y le llega un aviso. Si nadie lo acepta en 30 minutos, el pedido se cancela solo.</span>
+        <span class="paso-texto">Toca <span class="boton-texto">Aceptar</span>, <span class="boton-texto">Listo</span> y <span class="boton-texto">Entregado</span>. El cliente ve cada paso en su seguimiento y, en Android, le llega un aviso. Si nadie lo acepta en 30 minutos, el pedido se cancela solo.</span>
       </li>
     </ol>
   </section>
@@ -357,7 +405,7 @@
     </details>
     <details>
       <summary>Tengo iPhone</summary>
-      <p>Por ahora solo hay versión para Android. Pídele a un compañero con Android que haga la prueba contigo.</p>
+      <p>Para pedir, usa la <a href="#iphone">versión web de PideTo’</a> desde Safari. PideTo’ Comercios por ahora es solo para Android: pídele a un compañero con Android que haga de restaurante.</p>
     </details>
     <details>
       <summary>No sé cuál app me toca</summary>
