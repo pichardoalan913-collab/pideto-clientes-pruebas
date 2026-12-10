@@ -1,12 +1,19 @@
 {
     "name": "PideTo'",
     "short_name": "PideTo'",
-    "start_url": ".",
+    "id": "./",
+    "start_url": "./",
+    "scope": "./",
+    "lang": "es",
     "display": "standalone",
     "background_color": "#F5F6F8",
     "theme_color": "#FFFFFF",
-    "description": "Pide a los comercios de PideTo' (versión de prueba).",
+    "description": "Pide a los comercios de PideTo' desde el navegador (versión de prueba).",
     "orientation": "portrait-primary",
+    "categories": [
+        "food",
+        "shopping"
+    ],
     "prefer_related_applications": false,
     "icons": [
         {

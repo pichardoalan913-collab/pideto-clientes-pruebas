@@ -38,10 +38,114 @@ addEventListener("message", eventListener);
 if (!window._flutter) {
   window._flutter = {};
 }
-_flutter.buildConfig = {"engineRevision":"243fd893673d44defeb76ee3f6d310a5f386b419","wasmHashes":{"canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c","chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b","webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e","wimp.wasm":"01d9aac38a88f55db167d4318932f568a421a1a402b13585789bedecf5f731fd"},"builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"}]};
+_flutter.buildConfig = {"engineRevision":"243fd893673d44defeb76ee3f6d310a5f386b419","wasmHashes":{"canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c","chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b","webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e","wimp.wasm":"01d9aac38a88f55db167d4318932f568a421a1a402b13585789bedecf5f731fd","main.dart.f3afa2d6.wasm":"f3afa2d612ce3efa2e0feb240e81cd087b9289dc99d0fba7ce0a1b387d0ceca8"},"builds":[{"compileTarget":"dart2wasm","renderer":"skwasm","mainWasmPath":"main.dart.f3afa2d6.wasm","jsSupportRuntimePath":"main.dart.8f654986.mjs"},{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.1266855b.js"}],"assetManifest":"AssetManifest.bin.82e10f89.json","fontManifest":"FontManifest.538d4b5e.json","extraAssets":{"NOTICES":"NOTICES.f79f6f56","fonts/MaterialIcons-Regular.otf":"fonts/MaterialIcons-Regular.c6e97ad2.otf","shaders/ink_sparkle.frag":"shaders/ink_sparkle.2dca5ab9.frag","shaders/stretch_effect.frag":"shaders/stretch_effect.ab412f07.frag","FontManifest.json":"FontManifest.538d4b5e.json","AssetManifest.bin":"AssetManifest.6becb926.bin"}};
+_flutter.supportsDart2Wasm = (WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,95,1,120,0]))&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))&&!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,2,23,1,14,119,97,115,109,58,106,115,45,115,116,114,105,110,103,4,99,97,115,116,0,0]),{"builtins":["js-string"]})&&WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,13,1,11,0,2,64,31,64,1,2,0,11,11,11])));
 
-_flutter.loader.load({
-  serviceWorkerSettings: {
-    serviceWorkerVersion: "1178684984" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
+
+// Arranque de PideTo' web. La compilación lo incrusta en index.html.
+//
+// La compilación trae dos motores: WebAssembly (arranca antes y va más fluido) y JavaScript (el de
+// siempre). Flutter usa WebAssembly solo en Chrome y Edge; en Safari (iPhone con iOS 26.2 o más) y
+// Firefox aún es opcional y aquí lo decide WASM_EN_SAFARI. Se puede forzar por enlace, y el
+// navegador lo recuerda:
+//   .../app/?motor=wasm   prueba WebAssembly en este navegador
+//   .../app/?motor=js     vuelve a JavaScript
+//   .../app/?motor=auto   olvida lo anterior
+// Si WebAssembly falla antes de pintar la app, se pasa solo a JavaScript por un día y recarga una vez.
+(function () {
+  var WASM_EN_SAFARI = false;
+  var CLAVE = 'pideto.motor';
+  var UN_DIA = 24 * 60 * 60 * 1000;
+
+  // Safari en privado puede negar localStorage: entonces queda el motor por defecto.
+  function leer() { try { return localStorage.getItem(CLAVE); } catch (_) { return null; } }
+  function guardar(v) {
+    try {
+      if (v === null) localStorage.removeItem(CLAVE); else localStorage.setItem(CLAVE, v);
+      return true;
+    } catch (_) { return false; }
   }
-});
+  function sinMotorEnElEnlace() {
+    var u = new URL(location.href);
+    u.searchParams.delete('motor');
+    return u.toString();
+  }
+
+  var pedido = null;
+  try { pedido = new URL(location.href).searchParams.get('motor'); } catch (_) {}
+  if (pedido === 'auto') guardar(null);
+  else if (pedido === 'wasm' || pedido === 'js') guardar(pedido);
+  // El enlace queda limpio: si se comparte o se agrega al inicio, no arrastra el motor forzado.
+  if (pedido !== null) { try { history.replaceState(null, '', sinMotorEnElEnlace()); } catch (_) {} }
+
+  var guardado = leer();
+  // "js-auto:<hora>" lo deja la caída automática de abajo; pasado un día se vuelve a intentar.
+  if (guardado && guardado.indexOf('js-auto:') === 0) {
+    if (Date.now() - Number(guardado.slice(8)) < UN_DIA) guardado = 'js';
+    else { guardar(null); guardado = null; }
+  }
+
+  var soloJs = guardado === 'js';
+  var otros = guardado === 'wasm' || WASM_EN_SAFARI;
+  var config = {
+    wasmAllowList: soloJs
+      ? { blink: false, webkit: false, gecko: false, unknown: false }
+      : { blink: true, webkit: otros, gecko: otros, unknown: false },
+    // GitHub Pages no manda las cabeceras para usar varios hilos; con uno basta y no es un error.
+    suppressMultithreadingWarning: true,
+  };
+
+  var pintada = false;
+  window.addEventListener('flutter-first-frame', function () {
+    pintada = true;
+    try { performance.mark('pideto-primera-pantalla'); } catch (_) {} // para medir la carga
+    var c = document.getElementById('cargando');
+    if (c) c.remove();
+  }, { once: true });
+
+  // ¿Arrancó con WebAssembly? Solo entonces tiene sentido caer a JavaScript.
+  function usaWasm() {
+    try {
+      return performance.getEntriesByType('resource').some(function (e) {
+        return /\/main\.dart(\.[0-9a-f]+)?\.(wasm|mjs)(\?|$)/.test(e.name);
+      });
+    } catch (_) { return false; }
+  }
+
+  function caerAJs(motivo) {
+    if (soloJs || pintada || !usaWasm()) return;
+    if (!guardar('js-auto:' + Date.now())) return; // sin dónde recordarlo, recargar sería un bucle
+    console.warn("PideTo': WebAssembly no arrancó (" + motivo + '); se usa JavaScript.');
+    location.replace(sinMotorEnElEnlace());
+  }
+  window.addEventListener('error', function (e) { caerAJs(e.message || 'error'); });
+  window.addEventListener('unhandledrejection', function (e) { caerAJs(String(e.reason)); });
+
+  // Con todo ya descargado, la primera pantalla tarda menos de un segundo. Si en 12 s a la vista no
+  // sale, algo va mal con este motor. Una pestaña en segundo plano no pinta: ahí no se cuenta.
+  function vigilar() {
+    if (pintada) return;
+    if (document.hidden) {
+      document.addEventListener('visibilitychange', vigilar, { once: true });
+      return;
+    }
+    setTimeout(function () {
+      if (pintada) return;
+      if (document.hidden) vigilar(); else caerAJs('no pintó la primera pantalla');
+    }, 12000);
+  }
+
+  _flutter.loader.load({
+    config: config,
+    onEntrypointLoaded: async function (engineInitializer) {
+      try {
+        var appRunner = await engineInitializer.initializeEngine(config);
+        await appRunner.runApp();
+      } catch (e) {
+        caerAJs(String(e));
+        throw e;
+      }
+      vigilar();
+    },
+  });
+})();

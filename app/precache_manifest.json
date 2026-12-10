@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "url": "assets/AssetManifest.6becb926.bin",
+      "hash": "6becb926",
+      "size": 2080,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/AssetManifest.bin.82e10f89.json",
+      "hash": "82e10f89",
+      "size": 2778,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/FontManifest.538d4b5e.json",
+      "hash": "538d4b5e",
+      "size": 91,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/NOTICES.f79f6f56",
+      "hash": "f79f6f56",
+      "size": 1442251,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/menu_1001.67801ac8.json",
+      "hash": "67801ac8",
+      "size": 16977,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/menu_2.87f5586d.json",
+      "hash": "87f5586d",
+      "size": 43088,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/menu_3.e1662046.json",
+      "hash": "e1662046",
+      "size": 187919,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/menu_4.3a7c1004.json",
+      "hash": "3a7c1004",
+      "size": 56253,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/menu_5.247b0a59.json",
+      "hash": "247b0a59",
+      "size": 130489,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/menu_6.d61f1c31.json",
+      "hash": "d61f1c31",
+      "size": 40748,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/menu_7.4b50fd03.json",
+      "hash": "4b50fd03",
+      "size": 63978,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/menu_8.8d6a6f8b.json",
+      "hash": "8d6a6f8b",
+      "size": 106963,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/negocios.03c8b183.json",
+      "hash": "03c8b183",
+      "size": 3779,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/negocios_locales.b34c40c7.json",
+      "hash": "b34c40c7",
+      "size": 644,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/ofertas.65a7969d.json",
+      "hash": "65a7969d",
+      "size": 3109,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/sucursales_1001.e07af56a.json",
+      "hash": "e07af56a",
+      "size": 1022,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/sucursales_2.78c28be5.json",
+      "hash": "78c28be5",
+      "size": 4494,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/sucursales_3.14f00822.json",
+      "hash": "14f00822",
+      "size": 2752,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/sucursales_4.1afc6b05.json",
+      "hash": "1afc6b05",
+      "size": 4232,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/sucursales_5.e8537f8d.json",
+      "hash": "e8537f8d",
+      "size": 4266,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/sucursales_6.c222d3b0.json",
+      "hash": "c222d3b0",
+      "size": 1224,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/sucursales_7.5f4bf2f1.json",
+      "hash": "5f4bf2f1",
+      "size": 2764,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/sucursales_8.d0375593.json",
+      "hash": "d0375593",
+      "size": 8569,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/catalogo/zonas.816f2cfc.json",
+      "hash": "816f2cfc",
+      "size": 15120,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/fonts/MaterialIcons-Regular.c6e97ad2.otf",
+      "hash": "c6e97ad2",
+      "size": 8028,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/flutter_local_notifications_web/web/notifications_service_worker.566f47dc.js",
+      "hash": "566f47dc",
+      "size": 3407,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/material_ui/shaders/ink_sparkle.2dca5ab9.frag",
+      "hash": "2dca5ab9",
+      "size": 8890,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/pideto_core/assets/logo.c289549d.png",
+      "hash": "c289549d",
+      "size": 121194,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/shaders/ink_sparkle.2dca5ab9.frag",
+      "hash": "2dca5ab9",
+      "size": 8890,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/shaders/stretch_effect.ab412f07.frag",
+      "hash": "ab412f07",
+      "size": 6737,
+      "urlHashed": true
+    },
+    {
+      "url": "favicon.png",
+      "hash": "6e607bc7",
+      "size": 1104,
+      "urlHashed": false
+    },
+    {
+      "url": "flutter.js",
+      "hash": "d2e7708f",
+      "size": 13169,
+      "urlHashed": false
+    },
+    {
+      "url": "flutter_bootstrap.js",
+      "hash": "69bf84e1",
+      "size": 19531,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-192.png",
+      "hash": "e968a7b3",
+      "size": 14444,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-512.png",
+      "hash": "633c3c39",
+      "size": 57451,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-maskable-192.png",
+      "hash": "e968a7b3",
+      "size": 14444,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-maskable-512.png",
+      "hash": "633c3c39",
+      "size": 57451,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/apple-touch-icon.png",
+      "hash": "c2da3af9",
+      "size": 13217,
+      "urlHashed": false
+    },
+    {
+      "url": "index.html",
+      "hash": "20c4e7ec",
+      "size": 23372,
+      "urlHashed": false
+    },
+    {
+      "url": "main.dart.1266855b.js",
+      "hash": "1266855b",
+      "size": 3661327,
+      "urlHashed": true
+    },
+    {
+      "url": "main.dart.8f654986.mjs",
+      "hash": "8f654986",
+      "size": 33614,
+      "urlHashed": true
+    },
+    {
+      "url": "main.dart.f3afa2d6.wasm",
+      "hash": "f3afa2d6",
+      "size": 2987536,
+      "urlHashed": true
+    },
+    {
+      "url": "manifest.json",
+      "hash": "fc8f69ce",
+      "size": 1076,
+      "urlHashed": false
+    },
+    {
+      "url": "og.png",
+      "hash": "1863542e",
+      "size": 82436,
+      "urlHashed": false
+    },
+    {
+      "url": "version.json",
+      "hash": "1e90322d",
+      "size": 100,
+      "urlHashed": false
+    }
+  ]
+}
