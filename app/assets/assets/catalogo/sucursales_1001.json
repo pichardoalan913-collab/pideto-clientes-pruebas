@@ -1,0 +1,61 @@
+[
+ {
+  "id": 1001,
+  "nombre": "Antojito's Principal",
+  "direccion": "Santiago de los Caballeros",
+  "telefono": "+18097499120",
+  "ubicacion": null,
+  "servicios": {
+   "DELIVERY": false,
+   "PARA_LLEVAR": true,
+   "EN_LOCAL": false
+  },
+  "horarios": {
+   "PARA_LLEVAR": [
+    {
+     "diaSemana": 0,
+     "abreMin": 600,
+     "cierraMin": 1320
+    },
+    {
+     "diaSemana": 1,
+     "abreMin": 600,
+     "cierraMin": 1320
+    },
+    {
+     "diaSemana": 2,
+     "abreMin": 600,
+     "cierraMin": 1320
+    },
+    {
+     "diaSemana": 3,
+     "abreMin": 600,
+     "cierraMin": 1320
+    },
+    {
+     "diaSemana": 4,
+     "abreMin": 600,
+     "cierraMin": 1320
+    },
+    {
+     "diaSemana": 5,
+     "abreMin": 600,
+     "cierraMin": 1320
+    },
+    {
+     "diaSemana": 6,
+     "abreMin": 600,
+     "cierraMin": 1320
+    }
+   ]
+  },
+  "abierta": {
+   "DELIVERY": false,
+   "PARA_LLEVAR": false,
+   "EN_LOCAL": false
+  },
+  "metodosPago": [
+   "EFECTIVO"
+  ]
+ }
+]

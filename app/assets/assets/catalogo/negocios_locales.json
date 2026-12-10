@@ -1,0 +1,22 @@
+[
+ {
+  "fotoUrl": "https://apo.do/business/546/items/10013096.png",
+  "envioDesde": null,
+  "tiempoMin": null,
+  "tiempoMax": null,
+  "abierto": false,
+  "id": 1001,
+  "nombre": "Antojito's Pork and Chicken",
+  "slug": "antojitos-pork-and-chicken",
+  "descripcion": "Chicharrón, pollo crispy y alitas en Santiago. Solo para recoger.",
+  "categoria": "Fast food",
+  "categoriasAdicionales": [],
+  "imagenUrl": "https://apo.do/business/546/logo.png",
+  "verificacionClientes": "SOLO_TELEFONO",
+  "menuPorSucursal": false,
+  "vistaPrevia": false,
+  "ubicaciones": [],
+  "apoNegocio": 546,
+  "prefijoNombre": "antojito"
+ }
+]
